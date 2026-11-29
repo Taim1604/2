@@ -636,8 +636,8 @@
 
         .skills-title {
             display: inline-block;
-            padding: 5px 22px;
-            border-radius: 10px;
+            padding: 3px 16px;
+            border-radius: 8px;
             background: rgba(var(--ash-brown-rgb), 0.3);
             font-size: 1.3rem;
             font-weight: 800;
@@ -776,10 +776,13 @@
 
         .skill-list.is-marquee.is-paused .skill-track { animation-play-state: paused; }
 
+        /* desktop: the sliding rows reach out beyond the box (smaller margin on both sides) */
         @media (min-width: 769px) {
+            .about-card { overflow: visible; }
+
             .skill-list.is-marquee {
-                -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
-                mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
+                margin-left: -90px;
+                margin-right: -90px;
             }
         }
 
