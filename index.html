@@ -789,7 +789,7 @@
         @media (max-width: 768px) {
             .about-text { padding: 22px 18px 26px; }
             .skills { padding: 18px 0 20px; }
-            .playlist-box { width: calc(100% - 36px); padding: 12px 12px 20px; }
+            .playlist-box { width: calc(100% - 36px); padding: 12px 12px 20px; margin-bottom: 64px; }
             .about-text p { font-size: 1rem; }
             .skill-list { gap: 9px; }
             .skill-track .skill { margin-right: 9px; }
@@ -942,6 +942,9 @@
         }
 
         .paper-abstract {
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
             margin-bottom: 21px;
             font-size: 0.95rem;
             font-weight: 600;
@@ -3029,6 +3032,27 @@
                 new ResizeObserver(layout).observe(list);
             });
         })();
+
+        // Research abstracts can't be selected or copied
+        document.addEventListener('selectstart', e => {
+            const el = e.target.nodeType === 3 ? e.target.parentElement : e.target;
+            if (el && el.closest && el.closest('.paper-abstract')) e.preventDefault();
+        });
+        document.addEventListener('copy', e => {
+            const sel = window.getSelection();
+            if (!sel || sel.isCollapsed) return;
+            let touches = false;
+            document.querySelectorAll('.paper-abstract').forEach(a => { if (sel.containsNode(a, true)) touches = true; });
+            if (!touches) return;
+            let text = sel.toString();
+            document.querySelectorAll('.paper-abstract').forEach(a => { text = text.split(a.textContent.trim()).join(''); });
+            e.clipboardData.setData('text/plain', text);
+            e.preventDefault();
+        });
+        document.addEventListener('dragstart', e => {
+            const el = e.target.nodeType === 3 ? e.target.parentElement : e.target;
+            if (el && el.closest && el.closest('.paper-abstract')) e.preventDefault();
+        });
 
         // Block right-click / long-press on every image (works for any image added later too)
         document.addEventListener('contextmenu', e => {
