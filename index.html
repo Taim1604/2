@@ -886,7 +886,7 @@
             background: var(--cream-bg);
             border: 2px solid var(--dark-text);
             border-radius: 14px;
-            box-shadow: 2px 4px 0 var(--dark-text);
+            box-shadow: 1px 4px 0 var(--dark-text);
         }
 
         .proj-img {
@@ -1054,13 +1054,14 @@
         .proj-btn { font-family: inherit; cursor: pointer; }
 
         .pd-overlay {
+            --pd-icon: #d5cec4;            /* the Tech Stack heading's soft ash-brown (30%), as it looks on the page */
             position: fixed;
             inset: 0;
             z-index: 9000;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 20px;
+            padding: 40px 20px;
             background: rgba(26, 26, 26, 0.62);
             overscroll-behavior: contain;
             animation: pd-fade 0.22s ease;
@@ -1069,21 +1070,24 @@
         .pd-overlay[hidden] { display: none; }
         .pd-arrow[hidden], .pd-dots[hidden], .pd-badge[hidden], .pd-slider[hidden] { display: none; }
 
+        /* the window keeps the same size and place; only what is inside scrolls */
         .pd-window {
             position: relative;
             width: 100%;
-            max-width: 780px;
-            max-height: calc(100vh - 40px);
+            max-width: 860px;
+            height: calc(100vh - 80px);
+            height: calc(100dvh - 80px);
+            max-height: 900px;
             overflow: hidden;
             background: var(--cream-bg);
             border: 2px solid var(--dark-text);
             border-radius: 14px;
-            box-shadow: 4px 4px 0 var(--dark-text);
+            box-shadow: 2px 4px 0 var(--dark-text);
             animation: pd-pop 0.28s cubic-bezier(0.22, 0.61, 0.36, 1);
         }
 
         .pd-scroll {
-            max-height: calc(100vh - 44px);
+            height: 100%;
             overflow-y: auto;
             overscroll-behavior: contain;
             scrollbar-width: thin;
@@ -1093,35 +1097,59 @@
         @keyframes pd-fade { from { opacity: 0; } to { opacity: 1; } }
         @keyframes pd-pop { from { opacity: 0; transform: translateY(14px) scale(0.97); } to { opacity: 1; transform: none; } }
 
+        /* plain icons: no circle, no border, no shadow */
         .pd-close,
         .pd-arrow {
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 0;
-            background: var(--cream-bg);
-            color: var(--dark-text);
-            border: 2px solid var(--dark-text);
-            border-radius: 50%;
-            box-shadow: 3px 3px 0 var(--dark-text);
-            transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease, color 0.2s ease;
+            background: none;
+            border: 0;
+            box-shadow: none;
+            color: var(--pd-icon);
+            transition: transform 0.15s ease, opacity 0.2s ease, color 0.2s ease;
+        }
+
+        .pd-close svg,
+        .pd-arrow svg {
+            width: 28px;
+            height: 28px;
         }
 
         .pd-close {
             position: absolute;
-            top: 12px;
-            right: 12px;
+            top: 10px;
+            right: 10px;
             z-index: 6;
-            width: 40px;
-            height: 40px;
+            width: 44px;
+            height: 44px;
         }
 
-        .pd-close svg { width: 20px; height: 20px; }
-
-        .pd-close:active {
-            transform: translate(3px, 3px);
-            box-shadow: 0 0 0 var(--dark-text);
+        .pd-arrow {
+            position: absolute;
+            top: 50%;
+            z-index: 3;
+            width: 44px;
+            height: 44px;
+            margin-top: -22px;
         }
+
+        .pd-prev { left: 8px; }
+        .pd-next { right: 8px; }
+
+        .pd-close:active,
+        .pd-arrow:active { transform: scale(0.86); }
+
+        @media (hover: hover) {
+            .pd-close:hover,
+            .pd-arrow:hover { transform: scale(1.15); }
+        }
+
+        /* when the close icon is over the cream background it turns dark so it can still be seen */
+        .pd-window.no-pics .pd-close,
+        .pd-window.past-pics .pd-close { color: var(--dark-text); }
+        .pd-window.no-pics .pd-content { padding-top: 56px; }
 
         .pd-slider {
             position: relative;
@@ -1131,7 +1159,7 @@
 
         .pd-viewport {
             overflow: hidden;
-            aspect-ratio: 16 / 9;
+            aspect-ratio: 16 / 10;
             touch-action: pan-y;
         }
 
@@ -1153,7 +1181,7 @@
             color: var(--cream-bg);
         }
 
-        .pd-slide svg { width: 34px; height: 34px; }
+        .pd-slide svg { width: 38px; height: 38px; }
 
         .pd-slide span {
             font-size: 0.75rem;
@@ -1170,54 +1198,29 @@
             object-fit: cover;
         }
 
-        .pd-arrow {
-            position: absolute;
-            top: 50%;
-            z-index: 3;
-            width: 40px;
-            height: 40px;
-            margin-top: -20px;
-        }
-
-        .pd-arrow svg { width: 20px; height: 20px; }
-        .pd-prev { left: 12px; }
-        .pd-next { right: 12px; }
-
-        .pd-arrow:active {
-            transform: translate(2px, 2px);
-            box-shadow: 1px 1px 0 var(--dark-text);
-        }
-
-        @media (hover: hover) {
-            .pd-arrow:hover,
-            .pd-close:hover {
-                background: var(--dark-text);
-                color: var(--cream-bg);
-            }
-        }
-
         .pd-dots {
             position: absolute;
             left: 0;
             right: 0;
-            bottom: 12px;
+            bottom: 14px;
             z-index: 3;
             display: flex;
             justify-content: center;
-            gap: 8px;
+            gap: 10px;
         }
 
         .pd-dot {
-            width: 11px;
-            height: 11px;
+            width: 10px;
+            height: 10px;
             padding: 0;
-            background: var(--cream-bg);
-            border: 2px solid var(--dark-text);
+            background: var(--pd-icon);
+            border: 0;
             border-radius: 50%;
-            opacity: 0.75;
+            opacity: 0.5;
+            transition: opacity 0.2s ease, transform 0.2s ease;
         }
 
-        .pd-dot.active { background: var(--dark-text); opacity: 1; }
+        .pd-dot.active { opacity: 1; transform: scale(1.25); }
 
         .pd-arrow:focus-visible,
         .pd-close:focus-visible,
@@ -1268,16 +1271,24 @@
         }
 
         @media (max-width: 768px) {
-            .pd-overlay { padding: 10px; }
-            .pd-window { max-height: calc(100vh - 20px); }
-            .pd-scroll { max-height: calc(100vh - 24px); }
+            .pd-overlay { padding: 20px 10px; }
+            .pd-window {
+                height: calc(100vh - 40px);
+                height: calc(100dvh - 40px);
+            }
             .pd-content { padding: 20px 18px 24px; }
             .pd-title { font-size: 1.4rem; }
-            .pd-arrow, .pd-close { width: 36px; height: 36px; }
-            .pd-arrow { margin-top: -18px; }
-            .pd-prev { left: 8px; }
-            .pd-next { right: 8px; }
+            .pd-close, .pd-arrow { width: 40px; height: 40px; }
+            .pd-arrow { margin-top: -20px; }
+            .pd-close svg, .pd-arrow svg { width: 26px; height: 26px; }
+            .pd-prev { left: 4px; }
+            .pd-next { right: 4px; }
             .pd-close { top: 8px; right: 8px; }
+        }
+
+        /* desktop: smaller picture on the project cards (the pop-up picture is the bigger one) */
+        @media (min-width: 769px) {
+            .proj-img { aspect-ratio: 2 / 1; }
         }
 
         /* Research & Publications */
@@ -4219,6 +4230,8 @@
                     dots.push(d);
                 });
                 count = imgs.length;
+                win.classList.toggle('no-pics', !count);
+                win.classList.remove('past-pics');
                 const many = count > 1;
                 prev.hidden = next.hidden = dotsWrap.hidden = !many;
                 overlay.querySelector('.pd-slider').hidden = !count;
@@ -4255,6 +4268,11 @@
                 const btn = e.target.closest && e.target.closest('.proj-view');
                 if (btn) { e.preventDefault(); open(btn.closest('.proj-card'), btn); }
             });
+
+            scroller.addEventListener('scroll', () => {
+                const sl = overlay.querySelector('.pd-slider');
+                win.classList.toggle('past-pics', scroller.scrollTop > (sl.offsetHeight || 0) - 56);
+            }, { passive: true });
 
             closeBtn.addEventListener('click', close);
             overlay.addEventListener('click', e => { if (e.target === overlay) close(); });
