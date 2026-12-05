@@ -1286,9 +1286,10 @@
             .pd-close { top: 8px; right: 8px; }
         }
 
-        /* desktop: smaller picture on the project cards (the pop-up picture is the bigger one) */
+        /* desktop: smaller picture on the project cards, and a less tall picture in the pop-up */
         @media (min-width: 769px) {
             .proj-img { aspect-ratio: 2 / 1; }
+            .pd-viewport { aspect-ratio: 16 / 9; }
         }
 
         /* Research & Publications */
@@ -4271,11 +4272,12 @@
 
             scroller.addEventListener('scroll', () => {
                 const sl = overlay.querySelector('.pd-slider');
-                win.classList.toggle('past-pics', scroller.scrollTop > (sl.offsetHeight || 0) - 56);
+                const closeMid = closeBtn.offsetTop + closeBtn.offsetHeight / 2;        // centre of the X inside the window
+                const picBottom = (sl.offsetHeight || 0) - scroller.scrollTop;          // bottom edge of the picture inside the window
+                win.classList.toggle('past-pics', picBottom < closeMid);
             }, { passive: true });
 
             closeBtn.addEventListener('click', close);
-            overlay.addEventListener('click', e => { if (e.target === overlay) close(); });
             prev.addEventListener('click', () => go(index - 1));
             next.addEventListener('click', () => go(index + 1));
 
